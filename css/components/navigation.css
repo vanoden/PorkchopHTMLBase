@@ -1,0 +1,17 @@
+/* Navigation component styles (mobile-first) */
+.component-navigation{max-width:420px;margin:0 auto;padding:18px;background:#fff;font-family:"Avenir", "Helvetica Neue", Arial, sans-serif;color:#111}
+.site-header{background:#032d60;border-bottom:4px solid #f99812;height:84px;display:flex;align-items:center;justify-content:space-between;padding:12px}
+.site-header .logo img{height:42px}
+.site-header .avatar img{height:36px;border-radius:50%}
+.mobile-nav{background:transparent;border:0;color:#d4dbe3;font-size:28px}
+.page-title{font-size:48px;margin:22px 0 12px 0;font-weight:350;line-height:1.2}
+.page-message{background:rgba(99,195,65,0.17);display:flex;align-items:center;padding:12px;border-radius:27px;gap:10px;margin-bottom:18px}
+.page-message .status-icon{background:#36b24a;color:white;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.page-message .status-text{font-size:18px;color:#1c1a17}
+.nav-contents{padding:6px 0}
+.nav-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px}
+.icon-text{text-align:center}
+.icon-text .icon img{width:120px;height:120px;object-fit:contain}
+.icon-text .label{font-weight:800;font-size:24px;margin-top:12px}
+.icon-text .description{font-size:16px;margin-top:8px;color:#222}
+@media(min-width:700px){.component-navigation{max-width:900px}.nav-grid{grid-template-columns:repeat(4,1fr)}}

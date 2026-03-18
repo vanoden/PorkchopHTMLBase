@@ -1,0 +1,722 @@
+/* =============================================================================== */
+/* Account / Register section layout – from account.php                        */
+/* Section wrapper, page grid spans, form groups, and images grid                  */
+/* =============================================================================== */
+
+/* --------------- Section wrapper (inside <section> tag) ------------------------ */
+/* Prevent subgrid from base.css so content uses full width instead of one column  */
+section.body,
+section#reg_form,
+section#org_form,
+section#form-message,
+section.message,
+#pageContainer section,
+main#pageContainer section {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+}
+
+/* Keep footer below account content: add bottom padding so content never sits under footer */
+section#reg_form,
+section#reg_form .organization-page-wrapper {
+  padding-bottom: 3rem;
+}
+
+/* --------------- Register/account form full width (desktop) --------------------- */
+/* Make #pageContainer block (not grid) so all content is always 100% width        */
+@media screen and (min-width: 1000px) {
+  main#pageContainer,
+  #pageContainer {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1400px;
+  }
+  #pageContainer > section,
+  #pageContainer > *,
+  main#pageContainer > section,
+  main#pageContainer > * {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none !important;
+    grid-column: unset !important;
+  }
+  #pageContainer form,
+  #pageContainer .form-grid,
+  #pageContainer .pageSect_full,
+  #pageContainer .form-grid.two-col {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  /* Force account/register section and wrapper full width (override subgrid single column) */
+  #pageContainer section.body,
+  #pageContainer section#reg_form,
+  #pageContainer section#org_form,
+  #pageContainer section#form-message,
+  #pageContainer section.message,
+  main#pageContainer section.body,
+  main#pageContainer section#reg_form,
+  main#pageContainer section#org_form,
+  main#pageContainer section#form-message,
+  main#pageContainer section.message {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-column: unset !important;
+  }
+  /* Message boxes (infoText, errorText, progressText) same layout as pageContainer children */
+  #pageContainer .connectBorder.infoText,
+  #pageContainer .connectBorder.errorText,
+  #pageContainer .connectBorder.progressText,
+  #pageContainer .connectBorder.warningText,
+  main#pageContainer .connectBorder.infoText,
+  main#pageContainer .connectBorder.errorText,
+  main#pageContainer .connectBorder.progressText,
+  main#pageContainer .connectBorder.warningText,
+  #pageContainer .pageMessage,
+  #pageContainer .pageMessage.infoText,
+  #pageContainer .pageMessage.errorText,
+  #pageContainer .pageMessage.progressText,
+  main#pageContainer .pageMessage,
+  main#pageContainer .pageMessage.infoText,
+  main#pageContainer .pageMessage.errorText,
+  main#pageContainer .pageMessage.progressText {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-column: unset !important;
+  }
+  #pageContainer .organization-page-wrapper {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.organization-page-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+/* If parent section is still grid (subgrid), span all columns so wrapper isn't 180px */
+#pageContainer section .organization-page-wrapper {
+  grid-column: 1 / -1;
+}
+
+/* --------------- Page section grid spans (when parent uses CSS Grid) ---------- */
+/* Use with a parent that has display: grid and grid-template-columns (e.g. 6 cols) */
+.pageSect_slim { grid-column: span 2; }
+.pageSect_half { grid-column: span 3; }
+.pageSect_wide { grid-column: span 4; }
+.pageSect_full { grid-column: span 6; }
+
+/* --------------- Form groups (block sections inside the form) ------------------ */
+.form-group {
+  display: block;
+  margin-bottom: 0.3rem;
+  clear: both;
+}
+
+/* --------------- Message / notification boxes (connectBorder) ------------------ */
+/* Base: same as .pageMessage so infoText, progressText, errorText, warningText all match */
+.connectBorder {
+  --cb-icon: none;
+  --cb-tint: transparent;
+  position: relative;
+  list-style: none;
+  margin-bottom: 0;
+  padding: var(--spacing-unit-sm) var(--spacing-unit-sm) var(--spacing-unit-sm) calc(var(--spacing-unit-sm) + 2rem);
+  font-size: var(--type-unit-sm);
+  background-color: var(--cb-tint);
+  border-width: 0;
+  border-left: 3px solid var(--cb-border);
+  min-height: 2rem;
+  border-radius: var(--spacing-unit-lg);
+}
+.connectBorder::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  background: var(--cb-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+/* Variants: set only the CSS variables */
+.connectBorder.infoText {
+  --cb-icon: url('../img/_global/icon_notify_info.svg');
+  --cb-tint: var(--color-info-tint);
+  --cb-border: var(--color-info);
+}
+.connectBorder.progressText {
+  --cb-icon: url('../img/_global/icon_notify_info.svg');
+  --cb-tint: var(--color-info-tint);
+  --cb-border: var(--color-info);
+}
+.connectBorder.errorText {
+  --cb-icon: url('../img/_global/icon_notify_error.svg');
+  --cb-tint: var(--color-error-tint);
+  --cb-border: var(--color-error);
+}
+.connectBorder.warningText {
+  --cb-icon: url('../img/_global/icon_notify_warning.svg');
+  --cb-tint: var(--color-info-tint);
+  --cb-border: var(--color-brand-tertiary);
+}
+
+/* --------------- Form grid base (list layout for account fields) ---------------- */
+.form-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+.form-grid li > * { display: block; }
+.form-grid li > input[type=checkbox] { display: inline; }
+.form-grid li.form-selectors { display: flex; align-items: start; }
+.form-grid li.form-selectors > * { display: flex; }
+.form-grid li { padding: 0.3rem 0; margin: 0; }
+.form-grid p { margin-bottom: 0.1rem; }
+/* Full-width headings in multi-column form grids */
+.form-grid.four-col h4,
+.form-grid.four-col h3,
+.form-grid.four-col p { grid-column: 1 / -1; margin-top: 0.3rem; }
+.form-grid.three-col h4,
+.form-grid.three-col h3,
+.form-grid.three-col p { grid-column: 1 / -1; margin-top: 0.3rem; }
+
+/* --------------- Account page: 4-column grid ------------- */
+.form-grid.four-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-unit-md) var(--spacing-unit-lg);
+  align-items: start;
+}
+.form-grid.four-col li.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit-2xs);
+  min-width: 0;
+}
+.form-grid.four-col li.form-row label {
+  font-weight: var(--typography-font-weight-semibold);
+  font-size: var(--typography-font-size-sm);
+}
+.form-group.account-info {
+  margin-top: var(--spacing-unit-lg);
+}
+.form-group.account-info h4 {
+  font-size: var(--typography-font-size-lg);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-typography-secondary);
+  margin: 0 0 var(--spacing-unit-md) 0;
+  padding-bottom: var(--spacing-unit-sm);
+  border-bottom: 1px solid var(--color-light-four);
+}
+/* Profile Visibility: title and radios on one line */
+.form-group.profile-visibility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-unit-md);
+  margin-bottom: var(--spacing-unit-sm);
+}
+.form-group.profile-visibility h3 {
+  margin: 0;
+  font-size: var(--typography-font-size-lg);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-typography-secondary);
+}
+.form-group.profile-visibility .radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit-lg);
+  align-items: center;
+}
+.form-group.profile-visibility .radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-unit-xs);
+  cursor: pointer;
+  font-weight: var(--typography-font-weight-regular);
+}
+.form-group.profile-visibility .radio-label input { margin: 0; }
+/* Info banner below Profile Visibility (full width) */
+section.message.info {
+  margin: var(--spacing-unit-sm) 0 var(--spacing-unit-lg) 0;
+}
+/* Responsive: 2 columns on medium screens */
+@media screen and (max-width: 900px) {
+  .form-grid.four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* Responsive: single column on small screens */
+@media screen and (max-width: 520px) {
+  .form-grid.four-col {
+    grid-template-columns: 1fr;
+  }
+  .form-group.profile-visibility {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --------------- Images grid (account image selection) ------------------------- */
+.images-grid {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10px;
+  width: 100%;
+  gap: 20px;
+}
+
+.image-item {
+  flex: 0 0 calc(25% - 15px);
+  margin: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  width: calc(25% - 15px);
+  float: none;
+  clear: none;
+  min-width: 200px;
+  max-width: calc(25% - 15px);
+}
+
+.image-item.highlighted {
+  border: 2px solid var(--color-info);
+  box-shadow: 0 0 10px rgba(54, 153, 247, 0.35);
+}
+
+.image-item img {
+  width: 100%;
+  height: auto;
+  min-width: 200px;
+  object-fit: cover;
+}
+
+.image-item p {
+  margin-top: 5px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .image-item {
+    flex: 0 0 calc(50% - 20px);
+    width: calc(50% - 20px);
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-item {
+    flex: 0 0 calc(100% - 20px);
+    width: calc(100% - 20px);
+    max-width: none;
+  }
+}
+
+/* Optional: section-specific image blocks from account.php */
+.current-default-image {
+  margin-bottom: 1.5rem;
+  padding: var(--spacing-unit-lg);
+  border: 1px solid var(--color-light-four);
+  border-radius: 8px;
+  background-color: var(--color-light-three);
+}
+.current-default-image h3 { margin-top: 0; margin-bottom: var(--spacing-unit-md); }
+.image-selection-section { margin-bottom: 1.5rem; padding: var(--spacing-unit-lg); border: 1px solid var(--color-light-four); border-radius: 8px; background-color: var(--color-light-three); }
+.image-selection-section h3 { margin-top: 0; margin-bottom: var(--spacing-unit-md); }
+.button-group { display: flex; gap: 2rem; align-items: center; }
+.form-grid.connectBorder { margin-bottom: 2rem; }
+
+/* Login page: Sign In, Recover Password, Register Now next to each other on bottom left */
+form#reg_form .button-group {
+  justify-content: flex-start;
+  margin-top: var(--spacing-unit-md);
+}
+form#reg_form .button-group button,
+form#reg_form .button-group a.button {
+  margin: var(--spacing-unit-sm) 0 var(--spacing-unit-sm) 0;
+}
+
+/* Account page: Apply and Change Password next to each other on bottom left */
+form#register_form[action*="account"] .button-group,
+form[action*="/_register/account"] .button-group {
+  justify-content: flex-start;
+  margin-top: var(--spacing-unit-md);
+}
+form#register_form[action*="account"] .button-group input,
+form[action*="/_register/account"] .button-group input {
+  margin: var(--spacing-unit-sm) 0 var(--spacing-unit-sm) 0;
+}
+
+/* =============================================================================== */
+/* Register new_customer layout                                                    */
+/* Layout only: display, position, width, height, margin, padding, flex, clear     */
+/* =============================================================================== */
+
+.register-account-container {
+  padding-top: 0;
+  margin: auto;
+  width: 75%;
+}
+
+.register-textarea-job {
+  max-height: 50px;
+  min-height: 50px;
+}
+
+.register-business-card-link {
+  margin: 20px 0;
+}
+
+.register-image-preview {
+  max-width: 100px;
+}
+
+.register-loggedin-admin {
+  float: right;
+}
+
+/* --------------- New customer registration page: visual improvements ---------- */
+/* Scoped to _register/new_customer using existing classes; no HTML changes      */
+
+/* Page title and intro */
+#form-message .pageSect_full {
+  font-size: var(--typography-font-size-2xl);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-typography-secondary);
+  margin: 0 0 var(--spacing-unit-sm) 0;
+  padding-bottom: var(--spacing-unit-sm);
+  border-bottom: 2px solid var(--color-light-four);
+}
+
+#form-message .connectBorder.infoText {
+  margin-bottom: var(--spacing-unit-lg);
+  padding: var(--spacing-unit-md) var(--spacing-unit-md) var(--spacing-unit-md) calc(var(--spacing-unit-sm) + 2rem);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+/* Form section headings (Company, Product, Address, Contact) */
+form[action*="new_customer"] h2 {
+  font-size: var(--typography-font-size-lg);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-typography-secondary);
+  margin: var(--spacing-unit-xl) 0 var(--spacing-unit-sm) 0;
+  padding-bottom: var(--spacing-unit-xs);
+}
+
+form[action*="new_customer"] h2:first-of-type {
+  margin-top: var(--spacing-unit-md);
+}
+
+/* Form field groups: card-like grouping and spacing */
+form[action*="new_customer"] .form-grid.connectBorder {
+  padding: var(--spacing-unit-md);
+  margin-bottom: var(--spacing-unit-md);
+  background: var(--color-light-three);
+  border: 1px solid var(--color-light-four);
+  border-radius: 8px;
+  border-left-width: 3px;
+}
+
+form[action*="new_customer"] #registerCompanyName.connectBorder {
+  border-left-color: var(--color-info);
+}
+
+form[action*="new_customer"] .form-grid.four-col.connectBorder {
+  border-left-color: var(--color-brand-primary);
+}
+
+/* Labels in new_customer form */
+form[action*="new_customer"] .form-grid label {
+  font-weight: var(--typography-font-weight-semibold);
+  font-size: var(--typography-font-size-sm);
+  color: var(--color-typography-secondary);
+  margin-bottom: var(--spacing-unit-2xs);
+  display: block;
+}
+
+/* Inputs and selects: consistent height and border */
+form[action*="new_customer"] .form-grid input[type="text"],
+form[action*="new_customer"] .form-grid input[type="email"],
+form[action*="new_customer"] .form-grid input[type="password"],
+form[action*="new_customer"] .form-grid select {
+  border: 1px solid var(--color-light-four);
+  border-radius: 6px;
+  min-height: 2.25rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+form[action*="new_customer"] .form-grid input[type="text"],
+form[action*="new_customer"] .form-grid input[type="email"],
+form[action*="new_customer"] .form-grid input[type="password"] {
+  padding: var(--spacing-unit-sm) var(--spacing-unit-md);
+}
+form[action*="new_customer"] .form-grid select {
+  padding: calc(var(--spacing-unit-sm) / 2) calc(var(--spacing-unit-md) / 2);
+}
+
+form[action*="new_customer"] .form-grid input:focus,
+form[action*="new_customer"] .form-grid select:focus {
+  border-color: var(--color-info);
+  box-shadow: 0 0 0 2px var(--color-info-tint);
+}
+
+form[action*="new_customer"] .form-grid input.long-field {
+  max-width: 100%;
+}
+
+/* Checkbox row (reseller, already have device) */
+form[action*="new_customer"] .form-grid li input[type="checkbox"] {
+  margin-right: var(--spacing-unit-sm);
+  vertical-align: middle;
+}
+
+form[action*="new_customer"] .register-new-customer-reseller-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-unit-xs);
+}
+
+/* Serial number message area */
+.register-new-customer-serial-message {
+  margin-top: var(--spacing-unit-sm);
+  margin-bottom: var(--spacing-unit-md);
+}
+
+form[action*="new_customer"] .register-new-customer-serial-message .connectBorder {
+  padding: var(--spacing-unit-sm) var(--spacing-unit-md) var(--spacing-unit-sm) calc(var(--spacing-unit-sm) + 2rem);
+  border-radius: 6px;
+}
+
+/* Submit block: recaptcha + buttons; Apply and Cancel side by side on bottom left */
+#registerSubmit.registerQuestion,
+form[action*="new_customer"] .registerQuestion {
+  margin-top: var(--spacing-unit-xl);
+  padding-top: var(--spacing-unit-lg);
+  border-top: 1px solid var(--color-light-four);
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--spacing-unit-md);
+  text-align: left;
+}
+
+form[action*="new_customer"] .registerQuestion .register-new-customer-error-message,
+form[action*="new_customer"] .registerQuestion .g-recaptcha {
+  width: 100%;
+}
+
+form[action*="new_customer"] .registerQuestion .g-recaptcha {
+  margin-bottom: 0;
+}
+
+form[action*="new_customer"] .registerQuestion .button,
+form[action*="new_customer"] .registerQuestion .btn-secondary {
+  padding: var(--spacing-unit-sm) var(--spacing-unit-lg);
+  border-radius: 6px;
+  font-weight: var(--typography-font-weight-semibold);
+  min-height: 2.5rem;
+  margin: var(--spacing-unit-sm) 0 var(--spacing-unit-sm) 0;
+}
+
+form[action*="new_customer"] .registerQuestion .btn-secondary {
+  margin-left: 0;
+}
+
+form[action*="new_customer"] .register-new-customer-error-message {
+  width: 100%;
+  padding: var(--spacing-unit-sm);
+  margin-bottom: var(--spacing-unit-sm);
+  background: var(--color-error-tint);
+  border-left: 3px solid var(--color-error);
+  border-radius: 6px;
+  font-size: var(--typography-font-size-sm);
+}
+
+/* Login/username error state (existing class from PHP) */
+.register-new-customer-login-error {
+  border-color: var(--color-error) !important;
+  background-color: var(--color-error-tint) !important;
+}
+
+/* Resend button in verification error block */
+.register-new-customer-resend-button,
+.register-new-customer-resend {
+  height: 2.25rem;
+  min-width: 190px;
+  padding: var(--spacing-unit-sm) var(--spacing-unit-md);
+  border-radius: 6px;
+}
+
+.register-new-customer-reseller-checkbox,
+.register-new-customer-reseller {
+  display: inline;
+}
+
+.register-new-customer-serial-message,
+.register-new-customer-product-type,
+.register-new-customer-product-serial,
+.register-new-customer-serial-error,
+.register-new-customer-serial-ok,
+.register-new-customer-product,
+.register-new-customer-serial {
+  display: none;
+}
+
+.register-new-customer-product-select {
+  display: block;
+}
+
+.register-new-customer-label-clear {
+  clear: both;
+}
+
+.register-new-customer-login-normal {
+  display: inline;
+}
+
+.register-new-customer-phone,
+.register-new-customer-email {
+  clear: both;
+}
+
+.register-new-customer-username {
+  display: inline;
+}
+
+.register-new-customer-error-message,
+.register-new-customer-error {
+  padding-top: 15px;
+}
+
+.register-otp-recovery {
+  margin-top: 0;
+}
+
+.register-otp-email,
+.register-otp-spam {
+  vertical-align: middle;
+  margin-right: 1em;
+}
+
+.register-otp-center,
+.register-otp-back,
+.register-otp-reset {
+  text-align: center;
+}
+
+/* Password token / forgot password form grid */
+.register-password-token-icon {
+  max-width: 250px;
+}
+
+.register-password-token-form-grid li {
+  padding: 0.3rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .register-password-token-form-grid li {
+    flex-direction: row;
+  }
+}
+
+.register-reset-password-ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* =============================================================================== */
+/* Welcome page layout                                                             */
+/* =============================================================================== */
+
+.welcome-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--spacing-unit-lg) var(--spacing-unit-md);
+}
+
+.welcome-page-header {
+  margin-bottom: var(--spacing-unit-xl);
+  background: transparent;
+}
+
+.welcome-page-title {
+  font-size: var(--typography-font-size-2xl);
+  font-weight: var(--typography-font-weight-semibold);
+  color: var(--color-typography-secondary);
+  margin: 0 0 var(--spacing-unit-xs) 0;
+}
+
+.welcome-page-intro {
+  font-size: var(--typography-font-size-md);
+  color: var(--color-typography-primary);
+  margin: 0;
+  width: 100%;
+}
+
+.welcome-page-message {
+  margin-bottom: var(--spacing-unit-lg);
+}
+
+.welcome-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--spacing-unit-md);
+}
+
+.welcome-menu-item {
+  margin: 0;
+}
+
+.welcome-menu-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--spacing-unit-lg);
+  background: var(--color-light-three);
+  border: 1px solid var(--color-light-four);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--color-brand-primary);
+  font-weight: var(--typography-font-weight-semibold);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.welcome-menu-link:hover {
+  background: var(--color-info-tint);
+  border-color: var(--color-info);
+}
+
+.welcome-menu-label {
+  font-size: var(--typography-font-size-lg);
+  margin-bottom: var(--spacing-unit-2xs);
+}
+
+.welcome-menu-description {
+  font-size: var(--typography-font-size-sm);
+  font-weight: var(--typography-font-weight-regular);
+  color: var(--color-typography-primary);
+  line-height: 1.4;
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8"> <!-- Ensures correct character encoding (supports all languages and symbols). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- Viewport for Responsive Design -->
+  <title>Porkchop Framework</title>
+  <meta name="description" content="Basic HTML Assets for Vanilla Porkchop Install">
+  <link rel="stylesheet" href="/css/base.css"> <!-- overall site structure -->
+  <!-- <link rel="stylesheet" href="/css/pages.css"> page container structure -->
+  <link rel="stylesheet" href="/css/theme.css"> <!-- colors, fonts and other thematic elements -->
+
+  <!-- Favicons (Modern + Fallback) -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">  
+
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Basic HTML Assets for Vanilla Porkchop Install">
+  <meta name="keywords" content="porkchop">
+
+  <!-- Open Graph / Social Share Tags (for Facebook, LinkedIn, etc.) -->
+  <meta property="og:title" content="Porkchop">
+  <meta property="og:description" content="Porkchop PHP Framework">
+  <meta property="og:image" content="https://example.com/image.jpg">
+
+  <!-- Preconnect / Preload for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preload" href="/img/_global/logo_fumeconnect_rev.svg" as="image">
+
+  <meta name="application-name" content="Porkchop Framework">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="site">
+  <header>
+    <div id="headerContainer">
+      <a id="site-logo" href="/"><img src="/img/_global/PorkchopLogo.svg" alt="company logo"></a>
+	  <div id="myaccount">
+		<r7 object="register" property="myAccountWidget"/>
+	  </div>
+	</div>
+  </header>
+
+  <nav id="mainNav" class="nav-horizontal">
+    <r7 object="navigation" property="menu" code="mainNav" version="v2"/>
+  </nav>
+
+  <main id="pageContainer">
+    <r7 object="page" property="view"/>
+  </main><!-- end #container -->
+
+<div id="totop" class="backtotop"><img src="/img/_global/anchor-up.svg" role="button" alt="go to the top of the page"></div>
+
+<footer>
+  <div id="footer-info">
+    <a href="/"><img class="site-logo" src="/img/_global/logo_porkchop.svg" alt="company logo"></a>
+    <p class="disclaimer">©2026Porkchop. All rights reserved.</p><p class="hiddenMobile">|</p>
+    <a href="/terms-of-use">Terms of Use</a><p class="hiddenMobile">|</p><a href="/conditions-of-sale">Terms &amp; Conditions of Sale</a></p>
+  </div>
+  <contentblock class="footer-list">
+    <ul>
+      <li><h3>Quick Links</h3></li>
+      <li><a href="#">Porkchop Framework</a></li>
+      <li><a href="https://github.com/vanoden/Porkchop</a></li>
+    </ul>
+    <ul>
+      <li><h3>Site Section</h3></li>
+      <li><a href="#">Site Item</a></li>
+      <li><a href="#">Site Item</a></li>
+        <ul>
+          <li><a href="#">Site Sub-item</a></li>
+          <li><a href="#">Site Sub-item</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Site Item</a></li>
+    </ul>
+    <ul>
+      <li><h3>Site Section</h3></li>
+      <li><a href="#">Site Item</a></li>
+      <li><a href="#">Site Item</a></li>
+        <ul>
+          <li><a href="#">Site Sub-item</a></li>
+          <li><a href="#">Site Sub-item</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Site Item</a></li>
+    </ul>
+  </contentblock>
+</footer>
+</body>
+</html>

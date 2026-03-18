@@ -1,0 +1,51 @@
+
+@import url('https://fonts.googleapis.com/css?family=Montserrat:100,300,400,600,800|Lato:100,300,400,700|Libre+Franklin:300,900');
+body { font-size: 16px; margin: 0; padding: 0; }
+
+/* Override main layout so vcard keeps flex and centering (account-section.css forces section to block) */
+main#pageContainer section.vcard,
+#pageContainer section.vcard,
+section.vcard {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  margin: 0 auto;
+  padding: 5%;
+  width: 100%;
+  max-width: 100%;
+  gap: 1.5rem 1rem;
+  font-family: Lato, Arial, sans-serif;
+  min-height: calc(100vh - 50px);
+}
+
+.vcard > .name-title { gap: 0.5rem; }
+.vcard-logo { max-width: 90%; display: block; margin-left: auto; margin-right: auto; }
+.vcard-profile { max-width: 65%; border-radius: 100%; display: block; margin-left: auto; margin-right: auto; }
+.vcard > div:first-of-type { text-align: center; width: 100%; }
+.vcard h1, .vcard h2, .vcard h3, .vcard p { margin: 0; padding: 0; }
+.vcard h1 { font-family: Montserrat; font-weight: 100; font-size: 2.1rem; }
+.vcard h2 { font-family: Lato; font-weight: 500; font-size: 1.5rem; padding: 0 0 0.45rem; }
+.vcard h2.name-title { font-size: 1.2rem; }
+.vcard h3 { font-family: var(--font-primary:); font-weight: 500; font-size: 1.2rem; padding: 0; margin: 0.2rem 0 0; }
+.vcard p { font-size: 1.1rem; font-weight: 300; }
+a, a:hover, a:visited { color: black; }
+a.vcard-button { background-color: #007FA6; color: #fff; padding: 1.2rem 1.7rem; border-radius: 3.5rem; text-decoration: none; font-size: 1.3rem;margin: 0; }
+
+/* Control the contact buttons */
+ul.vcard-contact { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; padding: 0; list-style: none; align-items: flex-start; }
+ul.vcard-contact > li { display: flex; flex-direction: column; flex: 1; gap: .5rem; align-items: center; justify-content: flex-start; min-width: 0; }
+ul.vcard-contact li a { text-decoration: none; display: flex; justify-content: center; }
+ul.vcard-contact li h3,
+ul.vcard-contact li p { text-align: center; word-break: break-word; }
+
+.vcard-icon { width: 55%; }
+
+/* Mobile: stack contact items vertically so text doesn't overlap */
+@media screen and (max-width: 640px) {
+  ul.vcard-contact { flex-direction: column; align-items: center; gap: 1.5rem; }
+  ul.vcard-contact > li { flex: none; width: 100%; max-width: 280px; }
+}

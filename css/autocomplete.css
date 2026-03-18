@@ -1,0 +1,44 @@
+/* Autocomplete dropdown for search tag / category inputs */
+.autocomplete-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-dark-two, #444);
+  background: var(--color-light-one, #fff);
+  max-height: 200px;
+  overflow-y: auto;
+  position: absolute;
+  z-index: 100;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  min-width: 150px;
+  display: none;
+}
+
+.autocomplete-list.active {
+  display: block;
+}
+
+.autocomplete-list li {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-light-two, #eee);
+}
+
+.autocomplete-list li:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-list li:hover,
+.autocomplete-list li.selected {
+  background: var(--color-info-tint, rgba(0, 133, 173, 0.15));
+}
+
+.autocomplete-list li.no-results {
+  cursor: default;
+  color: var(--color-dark-two, #666);
+}
+
+.autocomplete-list li.no-results:hover {
+  background: transparent;
+}

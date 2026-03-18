@@ -1,0 +1,633 @@
+/* =============================================================================== */
+/* Admin left sidebar navigation – layout                                      */
+/* =============================================================================== */
+
+/* Remove focus and active outline/color changes in admin */
+#page-admin :focus { outline: none; }
+#page-admin :focus-visible { outline: none; }
+#page-admin *:active { outline: none; }
+
+
+/* Admin theme: black, dark grey, orange, red only; no blue/green (use grey) */
+#page-admin {
+  --color-brand-primary: #032d60;
+  --color-brand-secondary: #E31300;
+  --color-brand-tertiary: #F99812;
+  --color-background-strong: #252729;
+  --color-dark-one: #1a1a1a;
+  --color-dark-two: #0d0d0d;
+  --color-dark-three: #2a2a2a;
+  --color-med-one: #4a4a4a;
+  --color-med-two: #5a5a5a;
+  --color-info: #4a4a4a;
+  --color-info-shade: #2a2a2a;
+  --color-info-tint: #e8e8e8;
+  --color-info-trans: rgba(0, 0, 0, 0.25);
+  --color-progress: #F99812;
+  --color-progress-shade: #e08610;
+  --color-progress-tint: #fde8cc;
+}
+
+/* Page wrapper */
+#page-admin {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 30px;
+}
+
+/*
+ * When base.css applies body { display: grid } (desktop), only certain elements
+ * get grid-column: 1 / -1. #page-admin is NOT in that list, so it auto-places into
+ * column 1 only (the first track = 3rem) → #page-admin becomes 3rem wide →
+ * #container calc(100% - 165px) = 0px → #adminPageInfo and content collapse to 0.
+ * Force #page-admin to span the full grid so it (and #container) have real width.
+ */
+@media screen and (min-width: 1000px) {
+  #page-admin {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+/* Admin header: hamburger + logo + title + myaccount (z-index below #left_nav so sidebar isn’t covered) */
+#page-admin header {
+  position: fixed;
+  top: 0;
+  z-index: 5;
+  width: 100%;
+  height: 50px;
+  background: var(--color-dark-one);
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+#page-admin header #headerContainer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+#page-admin header .openbtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 4px;
+  font-size: 1.5rem;
+  color: var(--color-light-one);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  line-height: 1;
+  user-select: none;
+  z-index: 6;
+  display: inline-block;
+}
+
+#page-admin header .openbtn:hover {
+  color: var(--color-light-four);
+}
+
+#page-admin header .logo {
+  position: absolute;
+  left: 55px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  color: var(--color-light-one);
+  text-decoration: none;
+}
+
+#page-admin header .logo img,
+#page-admin header #site-logo img {
+  height: 28px;
+  width: auto;
+  max-width: 200px;
+  display: block;
+}
+
+#page-admin header #site-logo {
+  margin-left: 3.5rem; /* space for hamburger (.openbtn) at left */
+}
+
+#page-admin header h1 {
+  position: absolute;
+  left: 260px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-family: var(--typography-font-primary);
+}
+
+#page-admin header #myaccount {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+}
+
+#page-admin header #myaccount a {
+  color: var(--color-light-one);
+}
+
+/* My Account dropdown and sign-in */
+#page-admin #myaccount .username {
+  display: inline-block;
+  cursor: pointer;
+}
+
+#page-admin #acct-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  min-width: 200px;
+  background: var(--color-dark-one);
+  z-index: 20;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#page-admin #acct-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#page-admin #acct-menu ul li {
+  padding: 10px 15px;
+  border-top: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#page-admin #acct-menu ul li:first-child {
+  margin-top: 15px;
+}
+
+#page-admin #acct-menu ul li:last-child {
+  padding-bottom: 15px;
+}
+
+#page-admin #acct-menu ul li:hover {
+  background: rgba(0, 133, 173, 0.2);
+}
+
+#page-admin #acct-menu a {
+  padding: 10px 15px;
+  display: inline-block;
+  width: 100%;
+  text-decoration: none;
+  color: var(--color-light-one);
+}
+
+#page-admin #acct-menu a:hover {
+  text-decoration: none;
+}
+
+#page-admin #acct-signin {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  background: var(--color-dark-one);
+  padding: 0.8rem;
+  min-width: 220px;
+  z-index: 20;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 0 0 6px 6px;
+}
+
+#page-admin #acct-signin > * {
+  flex: 1 0 40%;
+  margin: 0.4rem 0;
+}
+
+#page-admin #acct-signin > div:first-of-type {
+  flex: 1 0 100%;
+}
+
+#page-admin #acct-signin > div:last-of-type {
+  flex: 1 auto;
+}
+
+#page-admin #acct-signin input {
+  display: block;
+}
+
+#page-admin #acct-signin input[type="button"] {
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  margin: 0 8px 8px 0;
+  background-color: var(--color-progress, #0085ad);
+  border: none;
+  border-radius: 4px;
+  color: var(--color-light-one);
+  cursor: pointer;
+}
+
+#page-admin #acct-signin .btn_sm.secondary {
+  background-color: var(--color-dark-three, #085c75);
+  color: #fff;
+}
+
+#page-admin #acct-signin input[type="button"]:hover {
+  background-color: #069ac7;
+  transition: background-color 0.2s;
+}
+
+#page-admin #acct-signin input[type="text"],
+#page-admin #acct-signin input[type="password"] {
+  width: 100%;
+  box-shadow: none;
+  padding: 4px 6px;
+}
+
+#page-admin #acct-signin .forgot {
+  margin: 0 0 8px 0;
+  font-size: 0.7rem;
+  display: block;
+}
+
+#page-admin #acct-signin .forgot:hover {
+  text-decoration: underline;
+}
+
+/* Main content area – below fixed header (50px) + fixed nav (40px); shifts when sidebar opens */
+#page-admin #container {
+  position: relative;
+  margin: 90px 0 0 165px; /* top: 50px header + 40px nav; left: sidebar */
+  width: calc(100% - 165px);
+  transition: margin-left 0.3s ease-in-out;
+  padding: 20px;
+}
+
+#container::after {
+  content: '';
+  display: block;
+  clear: both;
+  margin-bottom: 50px;
+}
+
+/*
+ * Admin section: opt out of base.css grid so 100% = full #container width.
+ * base.css makes section display:grid + grid-template-columns:subgrid (body’s 8 columns),
+ * so section children end up in one column and 100% = ~12.5% → need 378% hacks.
+ */
+#page-admin section {
+  display: block;
+  width: 100%;
+  max-width: none;
+}
+
+#page-admin section article.segment {
+  width: 100%;
+  max-width: none;
+  padding-bottom: 70px;
+}
+
+/* Left sidebar nav – below fixed header (50px) + fixed nav (40px) */
+#left_nav {
+  position: fixed;
+  z-index: 9;
+  top: 50px;
+  left: 0;
+  width: 130px;
+  min-height: calc(100vh - 90px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #032d60;
+  color: var(--color-light-one);
+  font-family: var(--typography-font-secondary);
+  font-size: 0.875rem;
+  transition: width 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+#left_nav a {
+  color: var(--color-light-one);
+  text-decoration: none;
+}
+
+/* Close button (added by Menu.php) */
+#left_nav .nav-close-container {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 5px;
+}
+
+#left_nav .nav-close-btn {
+  background: var(--color-dark-three);
+  color: var(--color-light-one);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  cursor: pointer;
+  border: none;
+}
+
+#left_nav .nav-close-btn:hover {
+  background: var(--color-dark-two);
+}
+
+/* Section buttons */
+#left_nav a.navbutton {
+  display: block;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#left_nav a.subnavbutton {
+  display: block;
+  margin: 0;
+  padding: 0.4rem 1rem 0.4rem 1.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#left_nav div.left_subnav {
+  display: none;
+}
+
+/* Current page highlighting */
+#left_nav a.navbutton.current-page,
+#left_nav a.subnavbutton.current-page {
+  background: #001835;
+  color: var(--color-light-one);
+  font-weight: 600;
+}
+
+#left_nav a.navbutton.current-page:hover,
+#left_nav a.subnavbutton.current-page:hover {
+  background: #002550;
+}
+
+#left_nav a.navbutton.open-section {
+  background: #1a1a1a;
+  color: var(--color-light-one);
+  font-weight: 600;
+}
+
+#left_nav div.left_subnav[style*="display: block"] a.subnavbutton {
+  background: #001835;
+  color: var(--color-light-one);
+}
+
+#left_nav div.left_subnav[style*="display: block"] a.subnavbutton:hover {
+  background: #002550;
+}
+
+
+/* Admin page info / breadcrumb area – full width (no min-width hack needed when section is display:block) */
+#page-admin #adminPageInfo {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Responsive: collapse sidebar on small screens */
+@media screen and (max-width: 767px) {
+  #left_nav {
+    width: 0;
+    overflow: hidden;
+  }
+
+  #container {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  #page-admin header h1 {
+    padding-top:5px;
+    font-size: 1rem;
+    left: 200px;
+  }
+}
+
+/* =============================================================================== */
+/* nav#mainNav – copied from main site (base.css + theme.css) for admin header    */
+/* =============================================================================== */
+
+#page-admin nav#mainNav a {
+  margin: 0;
+  color: var(--color-light-one);
+  text-decoration: none;
+}
+
+#page-admin nav#mainNav ul li a,
+#page-admin nav#mainNav ul li.current a,
+#page-admin nav#mainNav label {
+  color: var(--color-light-one);
+}
+
+/* Nav bar fixed below the header – full width (z-index below #left_nav so sidebar isn’t covered) */
+#page-admin nav#mainNav {
+  z-index: 6;
+  position: fixed;
+  top: 50px; /* directly under the fixed header */
+  left: 0;
+  right: 0;
+  min-height: 40px;
+  font-family: var(--typography-font-secondary);
+  font-weight: 400;
+  display: block;
+  width: 100%;
+  max-width: none;
+  background-color: var(--color-background-strong);
+  border-top: 2px solid var(--color-brand-tertiary);
+  box-shadow: 0px 4px 5px rgba(0, 0, 0, 0.1);
+}
+
+#page-admin nav#mainNav ul {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  line-height: var(--type-unit-md);
+  background: var(--color-background-strong);
+  color: var(--color-typography-primary-inverted);
+}
+
+#page-admin nav#mainNav > ul > li {
+  display: none;
+  margin: 0;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+#page-admin nav#mainNav > ul > li.nav-toggle {
+  display: block;
+}
+
+#page-admin nav#mainNav ul li a {
+  position: relative;
+  text-decoration: none;
+}
+
+#page-admin nav#mainNav ul li:hover {
+  background: var(--color-info);
+}
+
+#page-admin nav#mainNav > ul > li:hover {
+  background-color: var(--color-dark-two);
+  border-bottom: 3px solid var(--color-brand-tertiary);
+  transition: border-color 0.3s;
+}
+
+#page-admin nav#mainNav ul li a,
+#page-admin nav#mainNav ul li.current a {
+  display: inline-block;
+  width: 100%;
+  padding: 20px 15px;
+}
+
+#page-admin nav#mainNav ul li.current a {
+  border-top: none;
+}
+
+#page-admin nav#mainNav ul li.current {
+  background: var(--color-info);
+}
+
+#page-admin nav#mainNav > ul > li.open > ul > li {
+  display: block;
+}
+
+#page-admin nav#mainNav label {
+  position: absolute;
+  top: -47px;
+  margin-bottom: 0;
+  padding: 25px 0 0 15px;
+  cursor: pointer;
+}
+
+#page-admin nav#mainNav label:before {
+  height: 2px;
+  width: 20px;
+  display: inline-block;
+  content: "";
+  background: var(--color-dark-one);
+  box-shadow: 0px -5px 0px 0px var(--color-dark-one), 0px -10px 0px 0px var(--color-dark-one);
+  margin-right: 10px;
+  margin-bottom: 14px;
+}
+
+#page-admin nav#mainNav > input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#page-admin nav#mainNav ul > li > ul {
+  display: none;
+}
+
+#page-admin nav#mainNav ul > li.open > ul {
+  display: block;
+}
+
+#page-admin nav#mainNav > ul:has(#collapse:checked) > li {
+  display: block;
+}
+
+#page-admin nav#mainNav > ul > li > ul {
+  display: none;
+}
+
+/* Desktop: nav#mainNav (from base.css + theme.css @media min-width: 1000px) */
+@media screen and (min-width: 1000px) {
+  #page-admin nav#mainNav {
+    position: fixed;
+    top: 50px;
+    z-index: 6;
+    width: 100%;
+    max-width: none;
+  }
+
+  #page-admin nav#mainNav input[type="checkbox"] {
+    visibility: hidden;
+    position: absolute;
+  }
+
+  #page-admin nav#mainNav label {
+    display: none;
+  }
+
+  #page-admin nav#mainNav ul {
+    position: relative;
+    display: flex;
+    gap: 1.8rem;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+  }
+
+  #page-admin nav#mainNav > ul > li.nav-toggle { display: none; }
+  #page-admin nav#mainNav > ul > li {
+    display: inline-block;
+    width: auto;
+    border-bottom: 3px solid var(--color-background-strong);
+    margin-right: 2rem;
+  }
+
+  #page-admin nav#mainNav ul li a,
+  #page-admin nav#mainNav ul li a.current,
+  #page-admin nav#mainNav ul li button {
+    position: relative;
+    width: auto;
+    padding: 0.5rem 0.3rem 0.2rem;
+  }
+
+  #page-admin nav#mainNav ul li button {
+    background-color: inherit;
+    color: var(--color-typography-primary-inverted);
+    font-size: inherit;
+    font-family: inherit;
+  }
+
+  #page-admin nav#mainNav > ul > li > ul {
+    display: none;
+    width: auto;
+    color: var(--color-light-four);
+  }
+
+  #page-admin nav#mainNav li:hover > ul {
+    display: block;
+    position: absolute;
+    top: 37px;
+    padding: 0;
+    background: rgba(12, 39, 51, 0.95);
+  }
+
+  #page-admin nav#mainNav > ul > li > ul > li {
+    margin-left: 0;
+    padding: 0;
+    display: block;
+    border-left: 2px solid transparent;
+    text-align: left;
+  }
+
+  #page-admin nav#mainNav > ul > li > ul > li:hover {
+    background: var(--color-info-trans);
+    border-left: 2px solid var(--color-info);
+    transition: border-color 0.3s;
+  }
+}

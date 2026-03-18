@@ -1,2 +1,2 @@
-# PorkchopHTMLBase
-Vanilla install for Porkchop HTML Assets
+# Porkchop Framework Base HTML
+Static Assets for a vanilla install of Porkchop Framework

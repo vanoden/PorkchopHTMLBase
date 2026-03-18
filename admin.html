@@ -1,0 +1,70 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <title>Porkchop Administration</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=9" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--	CSS Styles-->
+<link href="/css/base.css?ver=<%= static_version %>" type="text/css" rel="stylesheet">
+<!-- <link href="/css/pages.css?ver=<%= static_version %>" type="text/css" rel="stylesheet"> -->
+<link href="/css/theme.css?ver=<%= static_version %>" type="text/css" rel="stylesheet">
+<!-- <link href="/css/admin-section.css" type="text/css" rel="stylesheet"> -->
+<!-- <link href="/css/admin-nav.css" type="text/css" rel="stylesheet"> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="application-name" content="Porkchop Administration"/>
+
+<script src="/js/admin-nav.js" type="text/javascript"></script>
+
+  <!--[if lt IE 9]>
+  <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+  
+  <script language="Javascript">
+	function pollingHandler() {
+	  if (typeof startPolling == 'function') {
+		startPolling();
+	  }
+	}
+  </script>
+	<style>
+		#adminlabel {
+			position: absolute;
+			padding: 10px;
+			font-size: 32px;
+			font-weight: bold;
+			top: 30px;
+			left: 200px;
+			display: block;
+			color: #cd6504;
+		}
+	</style>
+</head>
+<body class="site admin">
+	
+
+  <header>
+    <div id="headerContainer">
+      <a id="site-logo" href="/"><img src="/img/_global/porkchop.svg" alt="company logo"></a>
+	  <div id="myaccount">
+		<r7 object="register" property="myAccountWidget"/>
+	  </div>
+	</div>
+  </header>
+
+  <nav id="mainNav" class="nav-vertical">
+    <r7 object="navigation" property="menu" code="admin" version="v2"/>
+  </nav>
+
+  <main id="pageContainer">
+    <r7 object="page" property="view"/>
+  </main>
+
+  <script type="text/javascript" src="/includes/mainNav.js" defer></script>
+
+</body>
+</html>
+<!-- template: admin.html -->

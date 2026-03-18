@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+:root {
+
+	/* Main color palette */
+  --color-brand-primary: #032D60;
+  --color-brand-secondary: #E31300;
+  --color-brand-tertiary: #F99812;
+  --color-background-strong: #252729;
+	--color-dark-one: #252729;
+	--color-dark-two: #716e69;
+  --color-dark-three: #004d71;
+	--color-med-one: #007ba8;
+  --color-med-two: #4c9dea;
+	--color-light-one: #ffffff;
+	--color-light-two: #ececec;
+	--color-light-three: #f9f9f9;
+	--color-light-four: #d4d6d7;
+
+  --type-color-primary: var(--color-dark-one);
+  --type-color-secondary: #0d4e9d;;
+  --type-color-tertiary: #ac8646;
+  --type-color-primary-inverted: var(--color-light-one);
+  --type-color-secondary-inverted: var(--color-dark-two);
+
+	/* Basic buttons, information callouts and accents */
+	--status-color-info: #3699f7;
+	--status-color-info-shade: #287fc6;
+	--status-color-info-tint: #e4f0fe;
+
+	--header-color-fill: var(--color-brand-primary);
+  --header-color-text: var(--color-background-strong);
+  --header-height: 60px;
+  --nav-color-fill: var(--color-dark-two);
+  --footer-color-fill: var(--color-dark-two);
+
+  --color-action-primary-fill: #1677F2;
+  --color-action-primary-hover: #0f5ab8;
+  --color-action-primary-text: #ffffff;
+  --color-action-primary-border: #1677F2;
+  --color-action-secondary-fill: #ffffff;
+  --color-action-secondary-border: #1677F2;
+  --color-action-secondary-hover: #d0e0f5;
+  --color-action-secondary-text: #1677F2;
+
+  --footer-text-color-primary: var(--color-dark-two);
+
+	/* add a white tint to a container that overlays a darker color for emphasis */
+	--color-tint-one: rgba(255,255,255,0.2);
+
+}
+
+/* =============================================================================== */
+/* Basic Layout - MOBILE FIRST                                                     */
+/* =============================================================================== */
+
+/* =============================================================================== */
+/* BUTTONS                                                                         */
+/* =============================================================================== */
+
+
+/* =============== HEADER/NAV ================================ */
+footer { background-color: var(--color-light-four); }
+
+/* =============== TABLES ================================ */
+.tableBody .tableRow { background: var(--color-light-three);	padding: var(--type-unit-md); } 
+.tableBody .tableRow:nth-child(odd) {background: var(--color-light-two); }
+.tableRowHeader { background: var(--color-dark-two); color: var(--type-color-primary-inverted); }
+
+
+/* =============================================================================== */
+/* Desktop Layout - LARGER SCREENS ONLY                                            */
+/* =============================================================================== */
+@media screen and (min-width: 1000px) {
+
+  nav#mainNav { border-width: 3px 0 0; border-color: var(--color-brand-tertiary) transparent var(--color-background-strong) transparent; border-style: solid; }
+
+  /* TinyMCE notification: prevent skinny width when editor is in a narrow container */
+  .tox-notification { min-width: 360px !important; width: max-content !important; max-width: min(90vw, 480px); }
+  .tox-notification .tox-notification__body { min-width: 0; white-space: normal; }
+  .tox.tox-silver-sink.tox-tinymce-aux { margin-top: 20px; } /* TinyMCE floating UI (toolbar/menu): move down 20px */
+}
+
+/* Trash icon: cap size site-wide */
+img[src*="/img/icons/icon_tools_trash_active.svg"],
+input[src*="/img/icons/icon_tools_trash_active.svg"] {
+  max-width: 30px;
+}
